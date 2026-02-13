@@ -1,0 +1,145 @@
+/* EduSphere Global Styles */
+/* Most styles are now handled by Tailwind CSS */
+
+/* Custom Clean Up for Inputs if needed */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    /* Tailwind handles rings, but this ensures no default browser outline */
+}
+
+/* Scrollbar Customization (Optional) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Dark Mode Scrollbar - Enhanced */
+.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+    /* Deep dark blue background */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+    /* Blue to purple gradient */
+    border-radius: 4px;
+    border: 2px solid #1e293b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #60a5fa, #a78bfa);
+    /* Lighter blue to purple gradient */
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+
+/* Enhanced Dark Mode Backgrounds */
+.dark body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #1e293b 100%) !important;
+}
+
+/* Enhanced Glassmorphism in Dark Mode */
+.dark .backdrop-blur-md {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border-color: rgba(100, 116, 139, 0.3) !important;
+}
+
+/* Dark Mode Card Enhancements */
+.dark .bg-white {
+    background-color: #1e293b !important;
+}
+
+.dark .bg-gray-50 {
+    background-color: #0f172a !important;
+}
+
+.dark .bg-gray-100 {
+    background-color: #1e293b !important;
+}
+
+/* Enhanced Text Contrast in Dark Mode */
+.dark .text-gray-800 {
+    color: #f1f5f9 !important;
+}
+
+.dark .text-gray-600 {
+    color: #cbd5e1 !important;
+}
+
+/* Cross-Browser Consistency Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* margin: 0; padding: 0; removed to let Tailwind handle element-specific defaults */
+}
+
+/* Force consistent container width across browsers for 'more space' on sides */
+.container {
+    max-width: 1280px !important;
+    /* Limits spread on wide screens */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 2rem !important;
+    /* px-8 equivalent */
+    padding-right: 2rem !important;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* Note: Global background is set via Tailwind utility classes on the body tag in header.php */
+
+/* Blob Animation for Glassmorphism Backgrounds */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}

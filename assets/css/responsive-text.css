@@ -1,0 +1,233 @@
+/**
+ * Responsive Typography System for EduSphere
+ * Uses CSS clamp() for fluid text scaling across all devices
+ * Min: 320px viewport | Max: 1920px+ viewport
+ */
+
+/* ============================================
+   HEADINGS
+   ============================================ */
+
+/* Page Titles - Main H1 headings */
+.responsive-h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    /* 28px -> 36px */
+}
+
+/* Section Headings - H2 */
+.responsive-h2 {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+    /* 24px -> 30px */
+}
+
+/* Subsection Headings - H3 */
+.responsive-h3 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    /* 20px -> 24px */
+}
+
+/* Card Titles - H4 */
+.responsive-h4 {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    /* 18px -> 20px */
+}
+
+/* Small Headings - H5 */
+.responsive-h5 {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    /* 16px -> 18px */
+}
+
+/* ============================================
+   BODY TEXT
+   ============================================ */
+
+/* Large Body Text - Introductions, highlights */
+.responsive-body-lg {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    /* 16px -> 18px */
+}
+
+/* Standard Body Text - Paragraphs, descriptions */
+.responsive-body {
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    /* 14px -> 16px */
+}
+
+/* Small Body Text - Captions, metadata */
+.responsive-body-sm {
+    font-size: clamp(0.813rem, 1.2vw, 0.875rem);
+    /* 13px -> 14px */
+}
+
+/* Extra Small Text - Tiny labels, footnotes */
+.responsive-body-xs {
+    font-size: clamp(0.75rem, 1vw, 0.813rem);
+    /* 12px -> 13px */
+}
+
+/* ============================================
+   UI ELEMENTS
+   ============================================ */
+
+/* Button Text */
+.responsive-button {
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    /* 14px -> 16px */
+}
+
+/* Form Labels */
+.responsive-label {
+    font-size: clamp(0.813rem, 1.5vw, 0.875rem);
+    /* 13px -> 14px */
+}
+
+/* Navigation Links */
+.responsive-nav {
+    font-size: clamp(0.875rem, 1.8vw, 1rem);
+    /* 14px -> 16px */
+}
+
+/* Badge/Tag Text */
+.responsive-badge {
+    font-size: clamp(0.75rem, 1.2vw, 0.813rem);
+    /* 12px -> 13px */
+}
+
+/* Input Field Text */
+.responsive-input {
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    /* 14px -> 16px */
+}
+
+/* Table Text */
+.responsive-table {
+    font-size: clamp(0.813rem, 1.3vw, 0.875rem);
+    /* 13px -> 14px */
+}
+
+/* ============================================
+   HERO / DISPLAY TEXT
+   ============================================ */
+
+/* Extra Large Display Text - Hero sections */
+.responsive-display {
+    font-size: clamp(2rem, 6vw, 3rem);
+    /* 32px -> 48px */
+}
+
+/* Large Display Text */
+.responsive-display-lg {
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+    /* 40px -> 56px */
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Prevent text from becoming unreadable at extreme sizes */
+.min-readable {
+    font-size: max(14px, 0.875rem);
+}
+
+/* Line height adjustments for responsive text */
+.responsive-leading-tight {
+    line-height: clamp(1.25, 1.5vw, 1.375);
+}
+
+.responsive-leading-normal {
+    line-height: clamp(1.5, 2vw, 1.625);
+}
+
+.responsive-leading-relaxed {
+    line-height: clamp(1.625, 2.5vw, 1.75);
+}
+
+/* Letter spacing for headings */
+.responsive-tracking {
+    letter-spacing: clamp(-0.02em, 0.01vw, 0em);
+}
+
+/* ============================================
+   RESPONSIVE COMBINATIONS
+   ============================================ */
+
+/* Pre-configured text styles for common use cases */
+
+/* Page Header Style */
+.responsive-page-header {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 700;
+    line-height: clamp(1.25, 1.5vw, 1.375);
+    letter-spacing: clamp(-0.02em, 0.01vw, 0em);
+}
+
+/* Section Header Style */
+.responsive-section-header {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+    font-weight: 600;
+    line-height: clamp(1.375, 1.75vw, 1.5);
+}
+
+/* Card Header Style */
+.responsive-card-header {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Description Text Style */
+.responsive-description {
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    line-height: clamp(1.5, 2vw, 1.625);
+}
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+
+/* Ensure text remains crisp in dark mode */
+@media (prefers-color-scheme: dark) {
+
+    .responsive-h1,
+    .responsive-h2,
+    .responsive-h3,
+    .responsive-h4,
+    .responsive-h5 {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+
+    /* Use fixed sizes for print */
+    .responsive-h1 {
+        font-size: 24pt;
+    }
+
+    .responsive-h2 {
+        font-size: 20pt;
+    }
+
+    .responsive-h3 {
+        font-size: 16pt;
+    }
+
+    .responsive-h4 {
+        font-size: 14pt;
+    }
+
+    .responsive-body {
+        font-size: 11pt;
+    }
+
+    .responsive-body-sm {
+        font-size: 10pt;
+    }
+}
