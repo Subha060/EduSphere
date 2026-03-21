@@ -2,7 +2,7 @@
 $host = 'localhost';
 $dbname = 'edusphere_db';
 $username = 'root';
-$password = '';
+$password = 'Subha@9093';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);

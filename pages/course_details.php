@@ -18,30 +18,19 @@ if (!$course) {
     exit();
 }
 
-// Handle Application
+// Application status for current student
 $application_msg = "";
 $application_status = "";
-if (isset($_POST['apply']) && isset($_SESSION['user_id'])) {
-    if ($_SESSION['role'] != 'student') {
-        $application_msg = "Only students can apply for courses.";
-        $application_status = "error";
-    } else {
-        // Check if already applied
-        $check = $pdo->prepare("SELECT * FROM applications WHERE user_id = ? AND course_id = ?");
-        $check->execute([$_SESSION['user_id'], $course_id]);
-        if ($check->rowCount() > 0) {
-            $application_msg = "You have already applied for this course.";
-            $application_status = "warning";
-        } else {
-            $apply = $pdo->prepare("INSERT INTO applications (user_id, course_id) VALUES (?, ?)");
-            if ($apply->execute([$_SESSION['user_id'], $course_id])) {
-                $application_msg = "Application submitted successfully!";
-                $application_status = "success";
-            } else {
-                $application_msg = "Failed to apply. Please try again.";
-                $application_status = "error";
-            }
-        }
+$already_applied = false;
+
+if (isset($_SESSION['user_id']) && $_SESSION['role'] == 'student') {
+    $check = $pdo->prepare("SELECT id FROM applications WHERE user_id = ? AND course_id = ? LIMIT 1");
+    $check->execute([$_SESSION['user_id'], $course_id]);
+    $already_applied = (bool) $check->fetchColumn();
+
+    if ($already_applied) {
+        $application_msg = "You have already applied for this course.";
+        $application_status = "warning";
     }
 }
 
@@ -114,20 +103,24 @@ $reviews = $stmt->fetchAll();
                 <!-- Application Section -->
                 <div class="mt-6 border-t pt-6 dark:border-gray-700">
                     <?php if (isset($_SESSION['user_id'])): ?>
-                        <?php if ($application_msg): ?>
+                        <?php if ($_SESSION['role'] != 'student'): ?>
+                            <div
+                                class="mb-4 px-4 py-3 rounded relative bg-red-100 text-red-700 border-red-400">
+                                Only students can apply for courses.
+                            </div>
+                        <?php elseif ($application_msg): ?>
                             <div
                                 class="mb-4 px-4 py-3 rounded relative <?php echo $application_status == 'success' ? 'bg-green-100 text-green-700 border-green-400' : ($application_status == 'warning' ? 'bg-yellow-100 text-yellow-700 border-yellow-400' : 'bg-red-100 text-red-700 border-red-400'); ?>">
                                 <?php echo $application_msg; ?>
                             </div>
                         <?php endif; ?>
 
-                        <form method="POST">
-                            <input type="hidden" name="csrf_token" value="<?php echo generate_csrf_token(); ?>">
-                            <button type="submit" name="apply"
-                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 shadow-md">
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] == 'student' && !$already_applied): ?>
+                            <a href="payment.php?course_id=<?php echo (int) $course_id; ?>"
+                                class="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-200 shadow-md">
                                 Apply Now
-                            </button>
-                        </form>
+                            </a>
+                        <?php endif; ?>
                     <?php else: ?>
                         <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
                             <p class="text-gray-600 dark:text-gray-300">
